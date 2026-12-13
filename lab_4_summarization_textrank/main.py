@@ -11,7 +11,6 @@ Summarize text using TextRank algorithm
    Type alias representing a preprocessed sentence as a tuple of strings.
 """
 
-import re
 
 # pylint:disable=too-few-public-methods, unused-argument, super-init-not-called
 from typing import Sequence
@@ -55,8 +54,8 @@ class Sentence:
             raise IncorrectArgumentError("Incorrect input value")
         self._position = position
 
-        self._preprocessed: PreprocessedSentence = ()
-        self._encoded: EncodedSentence = ()
+        self._preprocessed = ()
+        self._encoded = ()
 
     def __eq__(self, other: object) -> bool:
         """
@@ -81,7 +80,7 @@ class Sentence:
         Returns:
             int: Hash value based on the text and position.
         """
-        return hash((self._text, self._position))
+        return hash(self._text, self._position)
 
     def __str__(self) -> str:
         """
@@ -267,7 +266,17 @@ class SentencePreprocessor:
 
         text = " ".join(text.split())
 
-        sentences = re.split(r"(?<=[?!.]) (?=[А-ЯA-Z])", text)
+        sentences = []
+        start = 0
+        for i in range(len(text) - 1):
+            if (text[i] in "?!."
+                    and text[i + 1] == " "
+                    and i + 2 < len(text)
+                    and (text[i + 2].isupper())):
+                sentences.append(text[start:i + 1])
+                start = i + 2
+
+        sentences.append(text[start:])
 
         return tuple(Sentence(sentence, i) for i, sentence in enumerate(sentences))
 

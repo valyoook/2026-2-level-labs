@@ -296,7 +296,8 @@ class SentencePreprocessor:
 
         sentences = self._split_by_sentence(text)
         self._preprocess_sentences(sentences)
-        return sentences
+        processed = sentences
+        return processed
 
     def preprocess_text(self, text: str) -> tuple[str, ...]:
         """
@@ -377,7 +378,8 @@ class SentenceEncoder:
         for sentence in sentences:
             tokens = sentence.get_preprocessed()
             self._learn_indices(tokens)
-            encoded = tuple(self._word2id[token] for token in tokens)
+            word2id = self._word2id
+            encoded = tuple(word2id[token] for token in tokens)
             sentence.set_encoded(encoded)
 
 

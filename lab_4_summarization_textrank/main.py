@@ -80,7 +80,7 @@ class Sentence:
         Returns:
             int: Hash value based on the text and position.
         """
-        return hash(self._text, self._position)
+        return hash((self._text, self._position))
 
     def __str__(self) -> str:
         """
